@@ -1,0 +1,71 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<flow-definition plugin="workflow-job@1571.1580.v18e46842c125">
+  <actions>
+    <org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobAction plugin="pipeline-model-definition@2.2277.v00573e73ddf1"/>
+    <org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobPropertyTrackerAction plugin="pipeline-model-definition@2.2277.v00573e73ddf1">
+      <jobProperties/>
+      <triggers/>
+      <parameters>
+        <string>TARGET_ENV</string>
+        <string>BranchName</string>
+      </parameters>
+      <options/>
+    </org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobPropertyTrackerAction>
+  </actions>
+  <description>Job3</description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.StringParameterDefinition>
+          <name>BranchName</name>
+          <description>Enter the branch name</description>
+          <defaultValue>main</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.ChoiceParameterDefinition>
+          <name>TARGET_ENV</name>
+          <description>Select environment</description>
+          <choices>
+            <string>dev</string>
+            <string>staging</string>
+            <string>production</string>
+          </choices>
+        </hudson.model.ChoiceParameterDefinition>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+  </properties>
+  <definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition" plugin="workflow-cps@4331.v9d06ed4658ff">
+    <script>pipeline {
+    agent any
+    parameters {
+	
+                    	string(
+                    			name: &quot;BranchName&quot;,
+                    			defaultValue: &quot;main&quot;,
+                    			description: &quot;Enter the branch name&quot;
+                    			)
+     
+        choice(
+                name: &apos;TARGET_ENV&apos;, 
+                choices: [&apos;dev&apos;, &apos;staging&apos;, &apos;production&apos;], 
+                description: &apos;Select environment&apos;
+            )
+                        			
+                    			
+
+                }
+    stages {
+        stage(&apos;checkout&apos;) {
+            steps {
+                git branch: &apos;${params.BranchName}&apos;, credentialsId: &apos;mygitcred&apos;, url: &apos;https://github.com/nancyvadlakonda37-dot/project993.git&apos;
+            }
+        }
+    }
+}
+</script>
+    <sandbox>true</sandbox>
+  </definition>
+  <triggers/>
+  <disabled>false</disabled>
+</flow-definition>

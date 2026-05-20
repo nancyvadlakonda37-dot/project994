@@ -1,0 +1,1 @@
+{"stages":[{"id":"6","name":"checkout","children":[],"state":"failure","type":"STAGE","title":"checkout","isSequential":false,"synthetic":false,"placeholder":false,"pauseDurationMillis":0,"totalDurationMillis":1153,"startTimeMillis":1779289801084,"agent":"built-in","url":"/job/Job3/7/stages/?selected-node=6"}],"complete":true}
